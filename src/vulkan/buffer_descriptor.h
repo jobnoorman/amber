@@ -65,6 +65,12 @@ class BufferDescriptor : public BufferBackedDescriptor {
   void AddDescriptorRange(uint64_t descriptor_range) {
     descriptor_ranges_.push_back(descriptor_range);
   }
+  void SetViewOffset(VkDeviceSize offset) {
+    view_offset_ = offset;
+  }
+  void SetViewRange(VkDeviceSize range) {
+    view_range_ = range;
+  }
 
   BufferDescriptor* AsBufferDescriptor() override { return this; }
 
@@ -72,6 +78,9 @@ class BufferDescriptor : public BufferBackedDescriptor {
   std::vector<uint32_t> dynamic_offsets_;
   std::vector<VkDeviceSize> descriptor_offsets_;
   std::vector<VkDeviceSize> descriptor_ranges_;
+  VkDeviceSize view_offset_;
+  VkDeviceSize view_range_;
+  VkBufferView view_ = VK_NULL_HANDLE;
 };
 
 }  // namespace vulkan

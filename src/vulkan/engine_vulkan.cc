@@ -314,6 +314,8 @@ Result EngineVulkan::CreatePipeline(amber::Pipeline* pipeline) {
     cmd->SetDynamicOffset(buf_info.dynamic_offset);
     cmd->SetDescriptorOffset(buf_info.descriptor_offset);
     cmd->SetDescriptorRange(buf_info.descriptor_range);
+    cmd->SetViewOffset(buf_info.view_offset);
+    cmd->SetViewRange(buf_info.view_range);
     cmd->SetBuffer(buf_info.buffer);
     cmd->SetSampler(buf_info.sampler);
 

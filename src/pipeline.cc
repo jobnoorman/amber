@@ -568,7 +568,9 @@ void Pipeline::AddBuffer(Buffer* buf,
                          uint32_t base_mip_level,
                          uint32_t dynamic_offset,
                          uint64_t descriptor_offset,
-                         uint64_t descriptor_range) {
+                         uint64_t descriptor_range,
+                         uint64_t view_offset,
+                         uint64_t view_range) {
   buffers_.push_back(BufferInfo{buf});
 
   auto& info = buffers_.back();
@@ -580,6 +582,8 @@ void Pipeline::AddBuffer(Buffer* buf,
   info.sampler = buf->GetSampler();
   info.descriptor_offset = descriptor_offset;
   info.descriptor_range = descriptor_range;
+  info.view_offset = view_offset;
+  info.view_range = view_range;
 }
 
 void Pipeline::AddBuffer(Buffer* buf,

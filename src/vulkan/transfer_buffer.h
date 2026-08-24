@@ -45,6 +45,7 @@ class TransferBuffer : public Resource {
     usage_flags_ |= flags;
     return {};
   }
+  void SetView(VkDeviceSize offset, VkDeviceSize range);
   Result Initialize() override;
   const VkBufferView* GetVkBufferView() const { return &view_; }
 
@@ -62,6 +63,8 @@ class TransferBuffer : public Resource {
   VkBufferUsageFlags usage_flags_ = 0;
   VkBuffer buffer_ = VK_NULL_HANDLE;
   VkDeviceMemory memory_ = VK_NULL_HANDLE;
+  VkDeviceSize view_offset_ = 0;
+  VkDeviceSize view_range_ = VK_WHOLE_SIZE;
   VkBufferView view_ = VK_NULL_HANDLE;
   VkFormat format_ = VK_FORMAT_UNDEFINED;
 };

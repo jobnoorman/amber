@@ -559,6 +559,16 @@ class BufferCommand : public BindableResourceCommand {
   }
   uint64_t GetDescriptorRange() const { return descriptor_range_; }
 
+  void SetViewOffset(uint64_t view_offset) {
+    view_offset_ = view_offset;
+  }
+  uint64_t GetViewOffset() const { return view_offset_; }
+
+  void SetViewRange(uint64_t view_range) {
+    view_range_ = view_range;
+  }
+  uint64_t GetViewRange() const { return view_range_; }
+
   void SetValues(std::vector<Value>&& values) { values_ = std::move(values); }
   const std::vector<Value>& GetValues() const { return values_; }
 
@@ -580,6 +590,8 @@ class BufferCommand : public BindableResourceCommand {
   uint32_t dynamic_offset_ = 0;
   uint64_t descriptor_offset_ = 0;
   uint64_t descriptor_range_ = ~0ULL;
+  uint64_t view_offset_ = 0;
+  uint64_t view_range_ = ~0ULL;
   std::vector<Value> values_;
 };
 

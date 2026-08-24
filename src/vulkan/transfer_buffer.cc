@@ -46,6 +46,11 @@ TransferBuffer::~TransferBuffer() {
   }
 }
 
+void TransferBuffer::SetView(VkDeviceSize offset, VkDeviceSize range) {
+  view_offset_ = offset;
+  view_range_ = range;
+}
+
 Result TransferBuffer::Initialize() {
   if (buffer_) {
     return Result(
@@ -72,14 +77,18 @@ Result TransferBuffer::Initialize() {
     buffer_view_info.sType = VK_STRUCTURE_TYPE_BUFFER_VIEW_CREATE_INFO;
     buffer_view_info.buffer = buffer_;
     buffer_view_info.format = format_;
-    buffer_view_info.offset = 0;
-    buffer_view_info.range = VK_WHOLE_SIZE;
+    buffer_view_info.offset = view_offset_;
+    buffer_view_info.range = view_range_;
 
     if (device_->GetPtrs()->vkCreateBufferView(device_->GetVkDevice(),
                                                &buffer_view_info, nullptr,
                                                &view_) != VK_SUCCESS) {
       return Result("Vulkan::Calling vkCreateBufferView Fail");
     }
+  } else if (view_offset_ != 0 || view_range_ != VK_WHOLE_SIZE) {
+    return Result(
+        "Vulkan: TransferBuffer::Initialize() view_offset and view_range can "
+        "only be set for uniform/storage texel buffers");
   }
 
   if (!device_->IsMemoryHostAccessible(memory_type_index) ||

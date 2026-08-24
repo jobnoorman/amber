@@ -487,6 +487,11 @@ Result Pipeline::AddBufferDescriptor(const BufferCommand* cmd) {
     desc->AsBufferDescriptor()->AddDescriptorRange(cmd->GetDescriptorRange());
   }
 
+  if (cmd->IsUniformTexelBuffer() || cmd->IsStorageTexelBuffer()) {
+    desc->AsBufferDescriptor()->SetViewOffset(cmd->GetViewOffset());
+    desc->AsBufferDescriptor()->SetViewRange(cmd->GetViewRange());
+  }
+
   if (cmd->IsSSBO() && !desc->IsStorageBuffer()) {
     return Result(
         "Vulkan::AddBufferDescriptor BufferCommand for SSBO uses wrong "

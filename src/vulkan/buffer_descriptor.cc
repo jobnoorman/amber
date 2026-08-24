@@ -79,6 +79,11 @@ Result BufferDescriptor::CreateResourceIfNeeded() {
     if (!r.IsSuccess()) {
       return r;
     }
+
+    if (IsUniformTexelBuffer() || IsStorageTexelBuffer()) {
+      transfer_resources[amber_buffer]->AsTransferBuffer()->SetView(
+          view_offset_, view_range_);
+    }
   }
   is_descriptor_set_update_needed_ = true;
 

@@ -2540,6 +2540,8 @@ END)";
   const auto& bufs = pipeline->GetBuffers();
   ASSERT_EQ(1U, bufs.size());
   EXPECT_EQ(BufferType::kUniformTexelBuffer, bufs[0].type);
+  EXPECT_EQ(0, bufs[0].view_offset);
+  EXPECT_EQ(~0ULL, bufs[0].view_range);
 }
 
 TEST_F(AmberScriptParserTest, BindBufferUniformTexelBufferGraphics) {
@@ -2571,6 +2573,41 @@ END)";
   const auto& bufs = pipeline->GetBuffers();
   ASSERT_EQ(1U, bufs.size());
   EXPECT_EQ(BufferType::kUniformTexelBuffer, bufs[0].type);
+  EXPECT_EQ(0, bufs[0].view_offset);
+  EXPECT_EQ(~0ULL, bufs[0].view_range);
+}
+
+TEST_F(AmberScriptParserTest, BindBufferUniformTexelBufferViewOffsetRange) {
+  std::string in = R"(
+SHADER vertex vert_shader PASSTHROUGH
+SHADER fragment frag_shader GLSL
+# GLSL Shader
+END
+
+BUFFER texture FORMAT R8G8B8A8_UNORM
+BUFFER framebuffer FORMAT R8G8B8A8_UNORM
+
+PIPELINE graphics pipeline
+  ATTACH vert_shader
+  ATTACH frag_shader
+  BIND BUFFER texture AS uniform_texel_buffer DESCRIPTOR_SET 0 BINDING 0 VIEW_OFFSET 4 VIEW_RANGE 8
+  BIND BUFFER framebuffer AS color LOCATION 0
+END)";
+
+  Parser parser;
+  Result r = parser.Parse(in);
+  ASSERT_TRUE(r.IsSuccess()) << r.Error();
+
+  auto script = parser.GetScript();
+  const auto& pipelines = script->GetPipelines();
+  ASSERT_EQ(1U, pipelines.size());
+
+  const auto* pipeline = pipelines[0].get();
+  const auto& bufs = pipeline->GetBuffers();
+  ASSERT_EQ(1U, bufs.size());
+  EXPECT_EQ(BufferType::kUniformTexelBuffer, bufs[0].type);
+  EXPECT_EQ(4, bufs[0].view_offset);
+  EXPECT_EQ(8, bufs[0].view_range);
 }
 
 TEST_F(AmberScriptParserTest,

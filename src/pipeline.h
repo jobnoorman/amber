@@ -203,6 +203,8 @@ class Pipeline {
     Sampler* sampler = nullptr;
     uint64_t descriptor_offset = 0;
     uint64_t descriptor_range = ~0ULL;  // ~0ULL == VK_WHOLE_SIZE
+    uint64_t view_offset = 0;
+    uint64_t view_range = ~0ULL;  // ~0ULL == VK_WHOLE_SIZE
   };
 
   /// Information on a sampler attached to the pipeline.
@@ -387,7 +389,9 @@ class Pipeline {
                  uint32_t base_mip_level,
                  uint32_t dynamic_offset,
                  uint64_t descriptor_offset,
-                 uint64_t descriptor_range);
+                 uint64_t descriptor_range,
+                 uint64_t view_offset = 0,
+                 uint64_t view_range = ~0ULL);
   /// Adds |buf| to the pipeline at the given |arg_name|.
   void AddBuffer(Buffer* buf, BufferType type, const std::string& arg_name);
   /// Adds |buf| to the pipeline at the given |arg_no|.
